@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MA UNLOCKER PRO v2.2.1 | تطوير و تنفيذ Mahmoud Abdelkader</title>
+  <style>
+    :root {
+      --bg-window: #0A0E17;
+      --bg-panel: #11192B;
+      --bg-card: #162036;
+      --border-subtle: #1E2D4A;
+      --border-active: #00D2FF;
+      --accent-cyan: #0891B2;
+      --accent-success: #047857;
+      --text-main: #F1F5F9;
+      --text-muted: #94A3B8;
+      --text-cyan: #38BDF8;
+      --text-green: #34D399;
+      --text-amber: #FBBF24;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+      background-color: var(--bg-window);
+      color: var(--text-main);
+      line-height: 1.7;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Header / Navbar */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(14, 21, 37, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 68px;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand-nav {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-nav img {
+      width: 40px;
+      height: 40px;
+      object-fit: contain;
+      border-radius: 10px;
+      background: var(--bg-card);
+      padding: 4px;
+      border: 1px solid var(--border-subtle);
+    }
+
+    .brand-nav .title {
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--text-cyan);
+    }
+
+    .brand-nav .ver {
+      font-size: 0.78rem;
+      color: var(--text-amber);
+      background: rgba(251, 191, 36, 0.12);
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-family: Consolas, monospace;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 20px;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    .nav-links a:hover {
+      color: var(--text-cyan);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 56px 0 36px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-amber);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.9rem, 3.6vw, 2.8rem);
+      line-height: 1.25;
+      margin-bottom: 14px;
+      color: var(--text-main);
+    }
+
+    .hero h1 span {
+      color: var(--text-cyan);
+    }
+
+    .hero p {
+      color: var(--text-muted);
+      font-size: 1rem;
+      margin-bottom: 24px;
+      max-width: 620px;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 9px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      border: 1px solid transparent;
+      transition: 0.2s ease;
+      cursor: pointer;
+    }
+
+    .btn-download {
+      background: var(--accent-success);
+      color: #fff;
+      border-color: rgba(52, 211, 153, 0.35);
+    }
+
+    .btn-download:hover {
+      background: #065f46;
+      border-color: var(--text-green);
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      background: var(--accent-cyan);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: #0e7490;
+      border-color: var(--border-active);
+    }
+
+    .btn-secondary {
+      background: var(--bg-card);
+      color: var(--text-main);
+      border-color: var(--border-subtle);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--text-cyan);
+      color: var(--text-cyan);
+    }
+
+    .logo-showcase {
+      background: radial-gradient(circle at top, rgba(0, 210, 255, 0.14), transparent 70%), var(--bg-panel);
+      border: 1px solid var(--border-subtle);
+      border-radius: 18px;
+      padding: 28px;
+      text-align: center;
+    }
+
+    .logo-showcase img {
+      width: 190px;
+      height: 190px;
+      object-fit: contain;
+      border-radius: 14px;
+      margin: 0 auto 14px;
+      display: block;
+      filter: drop-shadow(0 0 18px rgba(0, 210, 255, 0.28));
+    }
+
+    .logo-showcase .sub {
+      color: var(--text-cyan);
+      font-weight: 700;
+      font-size: 1rem;
+    }
+
+    .logo-showcase .author {
+      color: var(--text-amber);
+      font-size: 0.88rem;
+      margin-top: 4px;
+    }
+
+    /* Sections */
+    section {
+      padding: 40px 0;
+    }
+
+    .section-head {
+      margin-bottom: 24px;
+    }
+
+    .section-head h2 {
+      font-size: 1.5rem;
+      color: var(--text-main);
+      margin-bottom: 6px;
+    }
+
+    .section-head p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 20px;
+      transition: 0.2s ease;
+    }
+
+    .card:hover {
+      border-color: var(--border-active);
+      transform: translateY(-2px);
+    }
+
+    .card h3 {
+      color: var(--text-cyan);
+      font-size: 1.08rem;
+      margin-bottom: 10px;
+    }
+
+    .card ul {
+      list-style: none;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+
+    .card ul li {
+      padding: 4px 0;
+      padding-right: 14px;
+      position: relative;
+    }
+
+    .card ul li::before {
+      content: "•";
+      color: var(--text-green);
+      position: absolute;
+      right: 0;
+      font-weight: bold;
+    }
+
+    /* Preview */
+    .preview-box {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 18px;
+    }
+
+    .preview-box img {
+      width: 100%;
+      height: auto;
+      border-radius: 10px;
+      display: block;
+      border: 1px solid var(--border-subtle);
+    }
+
+    /* Tabs Overview */
+    .tabs-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .tab-pill {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-main);
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      font-family: Consolas, "Segoe UI", sans-serif;
+    }
+
+    .tab-pill span {
+      color: var(--text-cyan);
+      margin-left: 6px;
+    }
+
+    /* Footer */
+    footer {
+      margin-top: 32px;
+      background: #0e1525;
+      border-top: 1px solid var(--border-subtle);
+      padding: 22px 0;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .footer-author {
+      color: var(--text-amber);
+      font-weight: 700;
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid,
+      .grid-3 {
+        grid-template-columns: 1fr;
+      }
+
+      .nav-links {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand-nav">
+        <img src="https://up6.cc/2026/12/179704859431351.jpeg" alt="MA UNLOCKER PRO Logo" />
+        <span class="title">MA UNLOCKER PRO</span>
+        <span class="ver">v2.2.1</span>
+      </div>
+      <nav class="nav-links">
+        <a href="#features">المميزات</a>
+        <a href="#preview">معاينة الواجهة</a>
+        <a href="#modules">الأقسام</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="badge">⚡ تطوير و تنفيذ Mahmoud Abdelkader</div>
+          <h1>أداة <span>MA UNLOCKER PRO</span> الشاملة لصيانة وبرمجة الهواتف</h1>
+          <p>
+            واجهة عملية موحدة تجمع التشخيص، أوضاع الإقلاع، إعادة ضبط المصنع، التفليش،
+            إدارة التعريفات، وأدوات ويندوز مع مراقبة مباشرة للأجهزة وبورتات COM وسجل فوري للعمليات.
+          </p>
+          <div class="btn-group">
+            <a href="https://www.mediafire.com/file/lix1r6dkod9b75o/MA+UNLOCKER+PRO.rar/file" class="btn btn-download" target="_blank" rel="noopener noreferrer">⬇ تحميل الأداة (v2.2.1)</a>
+            <a href="#preview" class="btn btn-primary">شاهد واجهة الأداة</a>
+            <a href="#features" class="btn btn-secondary">استكشف الإمكانيات</a>
+          </div>
+        </div>
+
+        <div class="logo-showcase">
+          <img src="https://up6.cc/2026/12/179704859431351.jpeg" alt="شعار MA UNLOCKER PRO" />
+          <div class="sub">MA UNLOCKER PRO v2.2.1</div>
+          <div class="author">تطوير و تنفيذ Mahmoud Abdelkader</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="features">
+      <div class="container">
+        <div class="section-head">
+          <h2>أبرز الإمكانيات والأدوات</h2>
+          <p>مصممة لتسريع مهام الفنيين وتقليل التنقل بين أكثر من برنامج</p>
+        </div>
+
+        <div class="grid-3">
+          <div class="card">
+            <h3>📱 التشخيص وMTP / ADB</h3>
+            <ul>
+              <li>قراءة معلومات الجهاز والبطارية وحالة FRP وKnox</li>
+              <li>الدخول السريع إلى Download وRecovery وFastbootd</li>
+              <li>فتح المتصفح أو يوتيوب وتصدير تقارير الجهاز</li>
+              <li>إعادة ضبط المصنع أو محاولة الحفاظ على البيانات</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <h3>🔧 الماركات والمعالجات</h3>
+            <ul>
+              <li>أدوات Samsung وأوامر AT عبر بورت COM</li>
+              <li>أدوات Xiaomi وOPPO / Realme في Fastboot وEDL</li>
+              <li>سحب البارتيشنات وإزالة FRP وفتح البوتلودر (MTK BROM)</li>
+              <li>تحويل ملفات PAC إلى قالب Scatter للمرجعية</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <h3>🛠️ التفليش والتعريفات والنظام</h3>
+            <ul>
+              <li>تفليش Odin (BL / AP / CP / CSC) وملفات Scatter</li>
+              <li>تثبيت وفحص تعريفات USB تلقائياً مع شريط تقدم</li>
+              <li>أدوات ويندوز: الجدار الناري، Defender، التحديثات، المؤقتات</li>
+              <li>نظام دخول بحماية HWID ودعم الوضع المحلي والأونلاين</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="preview">
+      <div class="container">
+        <div class="section-head">
+          <h2>معاينة واجهة الأداة</h2>
+          <p>تصميم داكن مريح للعين مع مراقب عتاد (Hardware Monitor) وسجل مباشر (Live Log)</p>
+        </div>
+
+        <div class="preview-box">
+          <img src="https://up6.cc/2026/12/179704802018671.jpeg" alt="واجهة برنامج MA UNLOCKER PRO" />
+        </div>
+      </div>
+    </section>
+
+    <section id="modules">
+      <div class="container">
+        <div class="section-head">
+          <h2>أقسام العمل داخل الأداة</h2>
+          <p>تنقل سريع ومنظم بين جميع وحدات التحكم</p>
+        </div>
+
+        <div class="tabs-wrap">
+          <div class="tab-pill"><span>01</span>MTP / ADB</div>
+          <div class="tab-pill"><span>02</span>Download / Odin</div>
+          <div class="tab-pill"><span>03</span>Fastboot</div>
+          <div class="tab-pill"><span>04</span>Samsung</div>
+          <div class="tab-pill"><span>05</span>Xiaomi</div>
+          <div class="tab-pill"><span>06</span>OPPO / Realme</div>
+          <div class="tab-pill"><span>07</span>MTK / EDL / SPD</div>
+          <div class="tab-pill"><span>08</span>Flasher</div>
+          <div class="tab-pill"><span>09</span>Drivers &amp; Fix</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div class="footer-author">تطوير و تنفيذ Mahmoud Abdelkader</div>
+      <div>MA UNLOCKER PRO v2.2.1 — جميع الحقوق محفوظة</div>
+    </div>
+  </footer>
+</body>
+</html>
